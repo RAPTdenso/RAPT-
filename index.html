@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飛行機研究会RAPT 公式ホームページ</title>
+  
+  <!-- 外部ライブラリ -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script async src="https://platform.twitter.com/widgets.js"></script>
+
+
+  <!-- CSS / JS -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body class="no-scroll">
+
+  <!-- ローディング画面 -->
+<div id="loading" class="loading">
+  <div class="loading-content">
+      
+    <img class="loading-logo" src="loading-logo-cut.png" alt="機体名">
+    
+    <div class="drop-text">
+    <span>O</span>
+    <span>R</span>
+    <span>T</span>
+    <span>U</span>
+    <span>S</span>
+
+
+    <!-- 弧（SVG） -->
+    <svg class="arc-svg" viewBox="-20 -20 340 100">
+      
+
+      <!-- 1. 下層：背景色の線（常に表示される線） -->
+      <path class="arc-path cut-pattern stroke-bg" d="M -30 95 Q 160 -76 330 95" />
+
+      <!-- 2. 上層：黒色の線（文字と重なる部分だけマスクで消す） -->
+      <path class="arc-path cut-pattern pattern-b stroke-main" d="M -30 95 Q 160 -76 330 95" />
+    </svg>
+    </div>
+    
+  </div>
+
+</div>
+  <!-- ヘッダー -->
+  <header class="header" id="header">
+    <div class="header-logo-wrapper">
+      <img class="header-logo" src="main-logo.png" alt="RAPT メインロゴ">
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <nav class="header-nav" id="headerNav">
+      <ul>
+        <li><a href="#" class="nav-link active">ホーム</a></li>
+
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a href="pages/about.html" class="nav-link">活動内容</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li><a href="pages/about/birdman.html">鳥人間コンテスト</a></li>
+            <li><a href="pages/about/design.html">設計・製作</a></li>
+            <li><a href="pages/about/schedule.html">年間スケジュール</a></li>
+          </ul>
+        </li> 
+
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a href="pages/models.html" class="nav-link">機体ギャラリー</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li><a href="pages/models/2026.html">2026年度機体</a></li>
+            <li><a href="pages/models/archive.html">過去の機体一覧</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#contact" class="nav-link btn-contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- メインビジュアル -->
+  <section class="hero-section">
+    <div class="hero-image-container">
+      <img class="picture" src="main_fea.jpg" alt="ホームページメイン画像">
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="catchphrase-container">
+      <span class="sub-title">BIRDMAN TEAM RAPT</span>
+      <h1 class="special-text">飛べ 琵琶湖の空へ<br><span class="highlight-red">地元の強み</span>を翼にかえて</h1>
+    </div>
+  </section>
+  <hr class="divider">
+
+  <div class="news-card">
+  <!-- 左側：写真エリア -->
+  <div class="news-image">
+    <img src="https://via.placeholder.com/400x300" alt="お知らせ画像">
+  </div>
+
+  <!-- 右側：横に3分割された情報エリア -->
+  <div class="news-content">
+    <div class="news-col col-left">
+      <span class="news-date">2026.10.01</span>
+      <span class="news-category">お知らせ</span>
+    </div>
+    <div class="news-col col-center">
+      <h3 class="news-title">新機能・サービス追加のお知らせ</h3>
+    </div>
+    <div class="news-col col-right">
+      <p class="news-text">詳細な文章や説明をここに記入できます。必要に応じてテキストを記述してください。</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+  <!-- ギャラリースライダー (Swiper) -->
+  <section class="section-container">
+    <div class="section-title">
+      <h2>ACTIVITY GALLERY</h2>
+      <p>活動風景・パーツ製作</p>
+    </div>
+
+    <div class="swiper banner-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <a href="#" class="banner-card"><img src="ketamaki.jpg" alt="桁巻き"></a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#" class="banner-card"><img src="ketamaki2.jpg" alt="桁巻き作業"></a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#" class="banner-card"><img src="pirothan.jpg" alt="パーツ製作"></a>
+        </div>
+        <div class="swiper-slide">
+          <a href="#" class="banner-card"><img src="yokuhsn.jpg" alt="翼班作業"></a>
+        </div>
+      </div>
+
+      <div class="swiper-button-prev">&laquo;</div>
+      <div class="swiper-button-next">&raquo;</div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 班紹介エリア -->
+  <section class="section-container">
+    <div class="section-title">
+      <h2>TEAMS / SECTIONS</h2>
+      <p>RAPTを支える9つの専門班</p>
+    </div>
+
+    <div class="class-box">
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="sekkei.png" alt="設計班">
+          <span class="team-label">設計班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="フレーム_0.jpg" alt="フレーム班">
+          <span class="team-label">フレーム班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="くどう.png" alt="駆動班">
+          <span class="team-label">駆動班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="フェアリング_0.jpg" alt="フェアリング班">
+          <span class="team-label">フェアリング班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="ペラ_0.jpg" alt="プロペラ班">
+          <span class="team-label">プロペラ班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="翼_0.jpg" alt="翼班">
+          <span class="team-label">翼班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="操舵_0.jpg" alt="操舵班">
+          <span class="team-label">操舵班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="電装_0.jpg" alt="電装班">
+          <span class="team-label">電装班</span>
+        </a>
+      </div>
+      <div class="class-minibox">
+        <a href="#" class="class-introduction">
+          <img src="パイロット.jpg" alt="パイロット班">
+          <span class="team-label">パイロット班</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section-container">
+    <div class="section-title">
+      <h2>3D MODEL</h2>
+      <p>RAPTの機体の全容</p>
+    </div>
+    <div class="threeD-model">
+  <model-viewer
+            src="htmlyou.glb" 
+            alt="Blenderで作った3Dモデル" 
+            camera-controls 
+            auto-rotate 
+            ar>
+        </model-viewer>
+  </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="section-container">
+    <div class="section-title">
+      <h2>RAPTの活動</h2>
+      <p>制作だけでない幅広い活動</p>
+    </div>
+  
+    <section class="split-section">
+  <!-- 左半分の画像エリア -->
+  <div class="image-box-l">
+    <img src="地域交流.jpg" alt="地域交流の画像">
+  </div>
+
+  <!-- 右半分の文章エリア -->
+  <div class="text-box">
+    <h2>滋賀県をより活発に！<br>地域の子供たちとの交流</h2>
+    <p>
+      地域交流として、滋賀県の子供たちに飛行機の楽しさを伝えます<br>
+      子供たちにはがきや紙などで飛行機を作ってもらって、<br>
+      みんな楽しそうに飛ばしていました！
+    </p>
+  </div>
+</section>
+
+<section class="split-section">
+  <div class="text-box">
+    <h2>【ぎゅっと滋賀さん協力】<br>滋賀の食材でパイロットの成長を！</h2>
+  <p>
+    滋賀の食材を使用したパイロットのための弁当を<br>
+    ぎゅっと滋賀さんに作ってもらいました<br>
+    さらに、滋賀県の農家の方々にもご協力をいただいています！
+  </p>
+  </div>
+
+  <div class="image-box-r">
+    <img src="ぎゅっと滋賀.jpg" alt="ぎゅっと滋賀さんとのメニュー会議">
+  </div>
+</section>
+
+<section class="split-section">
+  <div class="image-box-l">
+    <img src="ソアリングラボ.jpg" alt="ソアリングラボとの練習">
+  </div>
+
+  <div class="text-box">
+    <h2>【ソアリングラボさん協力】<br>パイロットの操縦訓練を<br>シミュレーションで？！</h2>
+    <p>
+      ソアリングラボさんからパイロットの<br>
+      操縦訓練を教えてもらっています！<br>
+      琵琶湖上の風をうまくつかむことが難しそうです<br>
+      本番に向けて超練習中です！
+    </p>
+  </div>
+    
+</section>
+
+
+  <hr class="divider">
+
+  <section class="section-container">
+    <div class="section-title">
+      <h2>SNS / CONTACT</h2>
+      <p>RAPTの情報はこちらから</p>
+    </div>
+    <a class="twitter-timeline"
+       data-height="500"
+       data-theme="light"
+       href="https://twitter.com/RAPTritsumei?ref_src=twsrc%5Etfw">
+       @RAPTritsumei の投稿
+    </a>
+  </section>
+
+  <section class="SNS-section">
+    <div class="SNS-box">
+      <img src="fearing.jpg" >
+      <h4>
+        テスト
+      </h4>
+    </div>
+
+    <div class="SNS-box">
+      <img src="fearing.jpg" >
+      <h4>
+        テスト
+      </h4>
+    </div>
+
+    <div class="SNS-box">
+      <img src="fearing.jpg" >
+      <h4>
+        テスト
+      </h4>
+    </div>
+
+    <div class="SNS-box">
+      <img src="fearing.jpg" >
+      <h4>
+        テスト
+      </h4>
+    </div>
+
+    <div class="SNS-box">
+      <img src="fearing.jpg" >
+      <h4>
+        テスト
+      </h4>
+    </div>
+
+  </section>
+  
+
+
+
+</body>
+</html>

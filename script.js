@@ -1,0 +1,75 @@
+document.addEventListener('DOMContentLoaded', () => {
+  
+  // 1. ヘッダーのスクロール効果
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // 2. ローディング処理
+  const loading = document.getElementById('loading');
+  if (loading) {
+    if (sessionStorage.getItem('hasVisited')) {
+      loading.style.display = 'none';
+      document.body.classList.remove('no-scroll');
+    } else {
+      sessionStorage.setItem('hasVisited', 'true');
+      setTimeout(() => {
+        loading.classList.add('loaded');
+        document.body.classList.remove('no-scroll');
+      }, 3200);
+    }
+  }
+
+  // 3. Swiper（活動スライダー）
+  new Swiper('.banner-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 }
+    }
+  });
+
+  // 4. スマホメニュー開閉
+  const hamburger = document.getElementById('hamburger');
+  const headerNav = document.getElementById('headerNav');
+
+  if (hamburger && headerNav) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      headerNav.classList.toggle('active');
+    });
+  }
+
+  // 5. スマホ用アコーディオン
+  const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+  dropdownToggles.forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggle.classList.toggle('active');
+      const dropdown = toggle.parentElement.nextElementSibling;
+      if (dropdown) {
+        dropdown.classList.toggle('open');
+      }
+    });
+  });
+
+});
