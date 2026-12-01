@@ -457,8 +457,10 @@ model-viewer {
     height: 18px;
     background: transparent;
     border: none;
+    padding: 0;
     cursor: pointer;
-    z-index: 999;
+    position: relative;
+    z-index: 1001;
   }
 
   .hamburger span {
@@ -534,6 +536,8 @@ model-viewer {
     transform: none;
     opacity: 1; visibility: visible;
     box-shadow: none;
+    width: 100%;
+    box-sizing: border-box;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.4s ease;
@@ -542,7 +546,16 @@ model-viewer {
     border-radius: 8px;
   }
 
+  .header-nav li.has-dropdown:hover .dropdown { transform: none; }
+
   .dropdown.open { max-height: 200px; }
+
+  .btn-contact {
+    box-sizing: border-box;
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
 
   .special-text { font-size: 1.5rem; }
   .class-box { grid-template-columns: repeat(2, 1fr); }
