@@ -70,7 +70,7 @@
           </div>
           <ul class="dropdown">
             <li><a href="pages/about/birdman.html">鳥人間コンテスト</a></li>
-            <li><a href="pages/about/design.html">設計・製作</a></li>
+            <li><a href="pages/about/design.html">各班紹介</a></li>
             <li><a href="pages/about/schedule.html">年間スケジュール</a></li>
           </ul>
         </li> 
@@ -95,6 +95,9 @@
   <section class="hero-section">
     <div class="hero-image-container">
       <img class="picture" src="picture/main_fea.jpg" alt="ホームページメイン画像">
+      <img class="picture" src="picture/地域交流.jpg" alt="" aria-hidden="true">
+      <img class="picture" src="picture/ぎゅっと滋賀.jpg" alt="" aria-hidden="true">
+      <img class="picture" src="picture/ketamaki.jpg" alt="" aria-hidden="true">
       <div class="hero-overlay"></div>
     </div>
     
@@ -129,7 +132,7 @@
 <hr class="divider">
 
   <!-- ギャラリースライダー (Swiper) -->
-  <section class="section-container">
+  <section class="section-container" id="activity-gallery">
     <div class="section-title">
       <h2>ACTIVITY GALLERY</h2>
       <p>活動風景・パーツ製作</p>
@@ -160,7 +163,7 @@
   <hr class="divider">
 
   <!-- 班紹介エリア -->
-  <section class="section-container">
+  <section class="section-container" id="teams">
     <div class="section-title">
       <h2>TEAMS / SECTIONS</h2>
       <p>RAPTを支える9つの専門班</p>
@@ -246,7 +249,7 @@
 
   <hr class="divider">
 
-  <section class="section-container">
+  <section class="section-container" id="activity">
     <div class="section-title">
       <h2>RAPTの活動</h2>
       <p>制作だけでない幅広い活動</p>
@@ -301,10 +304,11 @@
     
 </section>
 
+  </section>
 
   <hr class="divider">
 
-  <section class="section-container">
+  <section class="section-container" id="official-x">
     <div class="section-title">
       <h2>RAPT公式X</h2>
       <p>RAPTの投稿はこちら</p>
@@ -322,6 +326,34 @@
     </div>
   </section>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <img src="picture/main-logo.png" alt="飛行機研究会 RAPT">
+        <p>立命館大学飛行機研究会RAPTは、鳥人間コンテストを目指して機体の設計・製作や地域交流に取り組んでいます。</p>
+      </div>
+
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <h2>サイト内リンク</h2>
+        <ul>
+          <li><a href="#activity-gallery">活動ギャラリー</a></li>
+          <li><a href="#teams">班紹介</a></li>
+          <li><a href="#activity">RAPTの活動</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social">
+        <h2>お問い合わせ・最新情報</h2>
+        <p>活動の様子や最新情報は、公式Xをご覧ください。</p>
+        <a href="https://twitter.com/RAPTritsumei" target="_blank" rel="noopener noreferrer">RAPT公式X</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; RAPT</p>
+    </div>
+  </footer>
 
 </body>
 </html>
