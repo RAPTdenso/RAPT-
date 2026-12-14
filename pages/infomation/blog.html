@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>班のブログ | 飛行機研究会RAPT</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js?v=mobile-menu" defer></script>
+  <style>
+    .blog-page {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    .blog-intro {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 56px;
+      padding: clamp(32px, 6vw, 64px);
+      border-radius: 20px;
+      background: linear-gradient(120deg, #003a5c, #0077b6 68%, #00a8e8);
+      color: var(--white);
+      box-shadow: 0 16px 40px rgba(0, 77, 117, 0.2);
+    }
+
+    .blog-intro::after {
+      position: absolute;
+      right: -40px;
+      bottom: -130px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.05), 0 0 0 64px rgba(255, 255, 255, 0.04);
+      content: '';
+    }
+
+    .blog-eyebrow {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 12px;
+      color: #b8e3f5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+    }
+
+    .blog-intro h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.08em;
+    }
+
+    .blog-intro p:last-child {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.9;
+    }
+
+    .blog-section-heading {
+      margin-bottom: 24px;
+    }
+
+    .blog-section-heading h2 {
+      margin: 0;
+      color: var(--secondary-blue);
+      font-size: 1.7rem;
+    }
+
+    .blog-section-heading p {
+      margin: 8px 0 0;
+      color: var(--text-sub);
+    }
+
+    .blog-empty {
+      margin-bottom: 56px;
+      padding: 24px;
+      border: 1px dashed rgba(0, 119, 182, 0.35);
+      border-radius: 12px;
+      background: rgba(0, 168, 232, 0.045);
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .team-blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .team-blog-card {
+      overflow: hidden;
+      border: 1px solid rgba(0, 119, 182, 0.12);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 6px 20px rgba(0, 58, 92, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .team-blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 119, 182, 0.16);
+    }
+
+    .team-blog-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .team-blog-card-content {
+      padding: 20px;
+    }
+
+    .team-blog-card h3 {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 1.2rem;
+    }
+
+    .team-blog-card p {
+      margin: 10px 0 16px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    .team-blog-card .blog-coming-soon {
+      margin: 0;
+      padding-top: 12px;
+      border-top: 1px solid #e8f0f5;
+      color: var(--secondary-blue);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .team-blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .blog-page {
+        padding: 100px 18px 56px;
+      }
+
+      .blog-intro {
+        margin-bottom: 40px;
+        border-radius: 14px;
+      }
+
+      .team-blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-logo-wrapper">
+      <img class="header-logo" src="../../picture/main-logo.png" alt="RAPT メインロゴ">
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="header-nav" id="headerNav">
+      <ul>
+        <li><a href="../../index.html" class="nav-link">ホーム</a></li>
+
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a class="nav-link">活動内容</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li><a href="../birdman.html"><span>鳥人間コンテスト</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="鳥人間コンテストの活動"></a></li>
+            <li><a href="../groups.html"><span>各班紹介</span><img class="dropdown-thumb" src="../../picture/sekkei.png" alt="各班紹介"></a></li>
+            <li><a href="../schedule.html"><span>年間スケジュール</span><img class="dropdown-thumb" src="../../picture/年間スケジュール.png" alt="年間スケジュール"></a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a class="nav-link">機体ギャラリー</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li><a href="../models/2026.html"><span>2026年度機体</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="2026年度機体"></a></li>
+            <li><a href="../models/archive.html"><span>過去の機体一覧</span><img class="dropdown-thumb" src="../../picture/翼_0.jpg" alt="過去の機体一覧"></a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a class="nav-link">その他情報</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li><a href="blog.html"><span>ブログ</span></a></li>
+            <li><a href="../../index.html#news"><span>お知らせ</span><img class="dropdown-thumb" src="../../picture/ぎゅっと滋賀.jpg" alt="RAPTのお知らせ"></a></li>
+            <li><a href="../schedule.html"><span>歴代RAPTの推移</span><img class="dropdown-thumb" src="../../picture/ketamaki.jpg" alt="歴代RAPTの活動"></a></li>
+          </ul>
+        </li>
+
+        <li><a href="contact.html" class="nav-link btn-contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="blog-page">
+    <section class="blog-intro" aria-labelledby="blog-title">
+      <p class="blog-eyebrow">RAPT JOURNAL</p>
+      <h1 id="blog-title">班のブログ</h1>
+      <p>機体づくりの工夫や日々の活動を、各班のメンバーからお届けします。</p>
+    </section>
+
+    <section aria-labelledby="latest-posts-title">
+      <div class="blog-section-heading">
+        <h2 id="latest-posts-title">ブログ一覧</h2>
+        <p>各班の活動記録をこちらにまとめていきます。</p>
+      </div>
+      <p class="blog-empty" role="status">公開中の記事はまだありません。記事の公開後、こちらに一覧が表示されます。</p>
+    </section>
+
+    <section aria-labelledby="team-blogs-title">
+      <div class="blog-section-heading">
+        <h2 id="team-blogs-title">班ごとのブログ</h2>
+        <p>気になる班の活動をチェックしてください。</p>
+      </div>
+
+      <div class="team-blog-grid">
+        <article class="team-blog-card">
+          <img src="../../picture/sekkei.png" alt="設計班の活動">
+          <div class="team-blog-card-content">
+            <h3>設計班</h3>
+            <p>機体設計や設計班の日々の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/フレーム_0.jpg" alt="フレーム班の活動">
+          <div class="team-blog-card-content">
+            <h3>フレーム班</h3>
+            <p>フレームの製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/くどう.png" alt="駆動班の活動">
+          <div class="team-blog-card-content">
+            <h3>駆動班</h3>
+            <p>駆動系の製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/フェアリング_0.jpg" alt="フェアリング班の活動">
+          <div class="team-blog-card-content">
+            <h3>フェアリング班</h3>
+            <p>フェアリングの製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/ペラ_0.jpg" alt="プロペラ班の活動">
+          <div class="team-blog-card-content">
+            <h3>プロペラ班</h3>
+            <p>プロペラの製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/翼_0.jpg" alt="翼班の活動">
+          <div class="team-blog-card-content">
+            <h3>翼班</h3>
+            <p>翼の製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/操舵_0.jpg" alt="操舵班の活動">
+          <div class="team-blog-card-content">
+            <h3>操舵班</h3>
+            <p>操舵系の製作や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/電装_0.jpg" alt="電装班の活動">
+          <div class="team-blog-card-content">
+            <h3>電装班</h3>
+            <p>機体の電装や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+        <article class="team-blog-card">
+          <img src="../../picture/パイロット.jpg" alt="パイロット班の活動">
+          <div class="team-blog-card-content">
+            <h3>パイロット班</h3>
+            <p>パイロットの訓練や班の活動を紹介します。</p>
+            <p class="blog-coming-soon">記事を準備中です</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <img src="../../picture/main-logo.png" alt="飛行機研究会 RAPT">
+        <p>立命館大学飛行機研究会RAPTは、鳥人間コンテストを目指して機体の設計・製作や地域交流に取り組んでいます。</p>
+      </div>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <h2>サイト内リンク</h2>
+        <ul>
+          <li><a href="../../index.html#activity-gallery">活動ギャラリー</a></li>
+          <li><a href="../../index.html#teams">班紹介</a></li>
+          <li><a href="../../index.html#activity">RAPTの活動</a></li>
+        </ul>
+      </nav>
+      <div class="footer-social">
+        <h2>お問い合わせ・最新情報</h2>
+        <p>活動の様子や最新情報は、公式Xをご覧ください。</p>
+        <a href="https://twitter.com/RAPTritsumei" target="_blank" rel="noopener noreferrer">RAPT公式X</a>
+      </div>
+    </div>
+    <section class="footer-privacy" id="privacy-policy" aria-labelledby="privacy-policy-title">
+      <h2 id="privacy-policy-title">プライバシーポリシー</h2>
+      <p>飛行機研究会RAPT（以下「当サークル」）は、本サイトに掲載された情報の利用に関して、個人情報を適切に取り扱います。本サイトでは氏名・住所等を入力するフォームはありません。公式Xへのリンクや埋め込みコンテンツを利用する場合、それぞれの外部サービスが別途定めるプライバシーポリシーやCookieポリシーが適用されることがあります。お問い合わせは公式Xのダイレクトメッセージ等を利用してください。</p>
+    </section>
+    <div class="footer-bottom">
+      <p>&copy; RAPT / <a href="#privacy-policy">プライバシーポリシー</a></p>
+    </div>
+  </footer>
+</body>
+</html>

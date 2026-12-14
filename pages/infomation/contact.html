@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>お問い合わせ | 飛行機研究会RAPT</title>
   <link rel="stylesheet" href="../../style.css">
-  <script src="../../script.js" defer></script>
+  <script src="../../script.js?v=mobile-menu" defer></script>
   <style>
     .contact-page-content {
       max-width: 920px;
@@ -80,9 +80,30 @@
     <nav class="header-nav" id="headerNav">
       <ul>
         <li><a href="../../index.html" class="nav-link">ホーム</a></li>
-        <li><a href="../birdman.html" class="nav-link">活動内容</a></li>
-        <li><a href="../models/2026.html" class="nav-link">機体ギャラリー</a></li>
-        <li><a href="contact.html" class="nav-link btn-contact active">お問い合わせ</a></li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">活動内容</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="../birdman.html"><span>鳥人間コンテスト</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="鳥人間コンテストの活動"></a></li>
+            <li><a href="../groups.html"><span>各班紹介</span><img class="dropdown-thumb" src="../../picture/sekkei.png" alt="各班紹介"></a></li>
+            <li><a href="../schedule.html"><span>年間スケジュール</span><img class="dropdown-thumb" src="../../picture/年間スケジュール.png" alt="年間スケジュール"></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">機体ギャラリー</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="../models/2026.html"><span>2026年度機体</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="2026年度機体"></a></li>
+            <li><a href="../models/archive.html"><span>過去の機体一覧</span><img class="dropdown-thumb" src="../../picture/翼_0.jpg" alt="過去の機体一覧"></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">その他情報</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="blog.html"><span>ブログ</span><img class="dropdown-thumb" src="../../picture/地域交流.jpg" alt="RAPTのブログ"></a></li>
+            <li><a href="../../index.html#news"><span>お知らせ</span><img class="dropdown-thumb" src="../../picture/ぎゅっと滋賀.jpg" alt="RAPTのお知らせ"></a></li>
+            <li><a href="../schedule.html"><span>歴代RAPTの推移</span><img class="dropdown-thumb" src="../../picture/ketamaki.jpg" alt="歴代RAPTの活動"></a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html" class="nav-link btn-contact">お問い合わせ</a></li>
       </ul>
     </nav>
   </header>
@@ -107,5 +128,33 @@
       </section>
     </div>
   </main>
+  <footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <img src="../../picture/main-logo.png" alt="飛行機研究会 RAPT">
+        <p>立命館大学飛行機研究会RAPTは、鳥人間コンテストを目指して機体の設計・製作や地域交流に取り組んでいます。</p>
+      </div>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <h2>サイト内リンク</h2>
+        <ul>
+          <li><a href="../../index.html#activity-gallery">活動ギャラリー</a></li>
+          <li><a href="../../index.html#teams">班紹介</a></li>
+          <li><a href="../../index.html#activity">RAPTの活動</a></li>
+        </ul>
+      </nav>
+      <div class="footer-social">
+        <h2>お問い合わせ・最新情報</h2>
+        <p>活動の様子や最新情報は、公式Xをご覧ください。</p>
+        <a href="https://twitter.com/RAPTritsumei" target="_blank" rel="noopener noreferrer">RAPT公式X</a>
+      </div>
+    </div>
+    <section class="footer-privacy" id="privacy-policy" aria-labelledby="privacy-policy-title">
+      <h2 id="privacy-policy-title">プライバシーポリシー</h2>
+      <p>飛行機研究会RAPT（以下「当サークル」）は、本サイトに掲載された情報の利用に関して、個人情報を適切に取り扱います。本サイトでは氏名・住所等を入力するフォームはありません。公式Xへのリンクや埋め込みコンテンツを利用する場合、それぞれの外部サービスが別途定めるプライバシーポリシーやCookieポリシーが適用されることがあります。お問い合わせは公式Xのダイレクトメッセージ等を利用してください。</p>
+    </section>
+    <div class="footer-bottom">
+      <p>&copy; RAPT / <a href="#privacy-policy">プライバシーポリシー</a></p>
+    </div>
+  </footer>
 </body>
 </html>

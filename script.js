@@ -64,13 +64,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 5. スマホ用アコーディオン
   const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+  const toggleDropdown = (toggle) => {
+    const dropdown = toggle.parentElement.nextElementSibling;
+    if (!dropdown) {
+      return;
+    }
+
+    const isOpen = dropdown.classList.toggle('open');
+    toggle.classList.toggle('active', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
   dropdownToggles.forEach(toggle => {
+    toggle.setAttribute('aria-expanded', String(toggle.classList.contains('active')));
     toggle.addEventListener('click', (e) => {
       e.preventDefault();
-      toggle.classList.toggle('active');
-      const dropdown = toggle.parentElement.nextElementSibling;
-      if (dropdown) {
-        dropdown.classList.toggle('open');
+      toggleDropdown(toggle);
+    });
+  });
+
+  document.querySelectorAll('.menu-item-wrapper .nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        e.preventDefault();
+        const toggle = link.nextElementSibling;
+        if (toggle && toggle.classList.contains('dropdown-toggle')) {
+          toggleDropdown(toggle);
+        }
       }
     });
   });

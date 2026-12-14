@@ -640,6 +640,8 @@ model-viewer {
     top: 0; right: -100%;
     width: 80%; max-width: 300px;
     height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: var(--white);
     box-shadow: -10px 0 30px rgba(0,0,0,0.1);
     transition: right 0.4s ease;
@@ -695,7 +697,9 @@ model-viewer {
   .header-nav ul.dropdown {
     position: static;
     transform: none;
-    opacity: 1; visibility: visible;
+    opacity: 1;
+    visibility: hidden;
+    pointer-events: none;
     display: block;
     flex-wrap: nowrap;
     box-shadow: none;
@@ -721,6 +725,10 @@ model-viewer {
   }
 
   .header-nav li.has-dropdown:hover .dropdown { transform: none; }
+  .header-nav li.has-dropdown:hover .dropdown:not(.open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
   .header-nav > ul > li:nth-child(4) .dropdown {
     position: static;
     top: auto;
@@ -729,7 +737,11 @@ model-viewer {
     transform: none;
   }
 
-  .dropdown.open { max-height: 200px; }
+  .header-nav ul.dropdown.open {
+    max-height: 200px;
+    visibility: visible;
+    pointer-events: auto;
+  }
 
   .btn-contact {
     box-sizing: border-box;
