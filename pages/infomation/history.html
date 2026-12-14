@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歴代RAPTの推移 | 飛行機研究会RAPT</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../script.js?v=mobile-menu" defer></script>
+  <style>
+    .history-page {
+      padding-top: 120px;
+    }
+
+    .history-page .section-title h1 {
+      margin: 0;
+      color: var(--secondary-blue);
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      letter-spacing: 0.08em;
+    }
+
+    .history-list {
+      display: grid;
+      max-width: 1000px;
+      gap: 14px;
+      margin: 40px auto 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .history-list li {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+      padding: 20px 24px;
+      border-left: 4px solid var(--primary-blue);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 6px 20px rgba(0, 58, 92, 0.08);
+    }
+
+    .history-year {
+      color: var(--secondary-blue);
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .history-list p {
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    @media (max-width: 600px) {
+      .history-page {
+        padding: 100px 18px 56px;
+      }
+
+      .history-list {
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .history-list li {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-logo-wrapper">
+      <img class="header-logo" src="../../picture/main-logo.png" alt="RAPT メインロゴ">
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="header-nav" id="headerNav">
+      <ul>
+        <li><a href="../../index.html" class="nav-link">ホーム</a></li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">活動内容</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="../birdman.html"><span>鳥人間コンテスト</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="鳥人間コンテストの活動"></a></li>
+            <li><a href="../groups.html"><span>各班紹介</span><img class="dropdown-thumb" src="../../picture/sekkei.png" alt="各班紹介"></a></li>
+            <li><a href="../schedule.html"><span>年間スケジュール</span><img class="dropdown-thumb" src="../../picture/年間スケジュール.png" alt="年間スケジュール"></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">機体ギャラリー</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="../models/2026.html"><span>2026年度機体</span><img class="dropdown-thumb" src="../../picture/main_fea.jpg" alt="2026年度機体"></a></li>
+            <li><a href="../models/archive.html"><span>過去の機体一覧</span><img class="dropdown-thumb" src="../../picture/翼_0.jpg" alt="過去の機体一覧"></a></li>
+          </ul>
+        </li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper"><a class="nav-link">その他情報</a><button class="dropdown-toggle" aria-label="サブメニューを開く"></button></div>
+          <ul class="dropdown">
+            <li><a href="blog.html"><span>ブログ</span><img class="dropdown-thumb" src="../../picture/地域交流.jpg" alt="RAPTのブログ"></a></li>
+            <li><a href="news.html"><span>お知らせ</span><img class="dropdown-thumb" src="../../picture/ぎゅっと滋賀.jpg" alt="RAPTのお知らせ"></a></li>
+            <li><a href="history.html"><span>歴代RAPTの推移</span><img class="dropdown-thumb" src="../../picture/ketamaki.jpg" alt="歴代RAPTの活動"></a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html" class="nav-link btn-contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="section-container history-page">
+    <div class="section-title">
+      <h1>歴代RAPTの推移</h1>
+      <p>創立から現在までの活動や機体の記録</p>
+    </div>
+    <ul class="history-list">
+      <li><time class="history-year" datetime="1994">1994年</time><p>初代会長、大図一郎氏を中心に新入生6人で創立。</p></li>
+      <li><time class="history-year" datetime="1995">1995年</time><p>第19回鳥人間コンテスト選手権大会に女性パイロット部門で初出場。木製桁の無尾翼機を作成。飛行距離は24.81mながら、女性パイロット部門で3位入賞。</p></li>
+      <li><time class="history-year" datetime="1996">1996年</time><p>桁強度の改善のため、FRP桁を導入し第20回鳥人間コンテストに出場。桁強度は十分であったが、重量がかさみ飛行距離は伸びず、記録19mにとどまる。</p></li>
+      <li><time class="history-year" datetime="1997">1997年</time><p>安定飛行を目指し、有尾翼機にて大会出場をねらうものの落選。。。10年にわたる無尾翼の歴史を決定づける。</p></li>
+      <li><time class="history-year" datetime="1998">1998年</time><p>再び無尾翼機にて第22回大会出場。しかし記録は伸びるどころか縮まり、17.35m。設計者兼パイロットは責任をとって頭をまるめる。</p></li>
+      <li><time class="history-year" datetime="1999">1999年</time><p>第23回大会に出場するも記録は8m。応援のパフォーマンスはこのころからの伝統？</p></li>
+      <li><time class="history-year" datetime="2000">2000年</time><p>8 to ∞ を合言葉に出場を目指すも落選。カーボン技術の導入、テストフライトの試み。</p></li>
+      <li><time class="history-year" datetime="2001">2001年</time><p>第25回大会に出場。記録は10.05m。また様々な改革を実行し活動報告書をまとめる。自作カーボンFRPパイプによる桁製作。静岡県中田島砂丘におけるテストフライト実施。</p></li>
+      <li><time class="history-year" datetime="2002">2002年</time><p>鳥人間コンテストグアム大会の噂が流れるも・・・当団体は第26回鳥人間コンテストに出場。記録は18.47ｍ。</p></li>
+      <li><time class="history-year" datetime="2003">2003年</time><p>第27回大会に出場。風を待つこと2時間。夕日に向かって飛び出すも・・・向い風に勝てず、記録は計測不能。しかし30回記念の公式ＤＶＤ表紙に抜擢される。また、この年に機関紙トリビジョンを創刊。</p></li>
+      <li><time class="history-year" datetime="2004">2004年</time><p>創立10周年を記念し、ＯＢ会を設立。</p></li>
+      <li><time class="history-year" datetime="2005">2005年</time><p>第29回大会に出場。10年にわたる無尾翼機製作にピリオド。記録は14.35ｍ。次の10年への願いを込めて、鏡開き！（注：中身はウーロン茶です）</p></li>
+      <li><time class="history-year" datetime="2006">2006年</time><p>第30回大会にフォーミュラクラスで出場。今までのタブーを破り有尾翼機を製作し、団体記録をちょっとだけ更新。25.18ｍ。また応援のパフォーマンスが評価され、サポーター賞を受賞。</p></li>
+      <li><time class="history-year" datetime="2007">2007年</time><p>引き続きフォーミュラクラス出場を目指すも落選。この年から新たな試み、「立命の家」で地域の小学生と交流する。</p></li>
+      <li><time class="history-year" datetime="2008">2008年</time><p>再度フォーミュラクラス出場を目指すも、今年も落選。落選にもめげず、この年より1回生を中心としてプロペラ機製作プロジェクトが始動。</p></li>
+      <li><time class="history-year" datetime="2009">2009年</time><p>まさかの鳥人間コンテスト開催されず。プロペラ機製作に向けて雌伏の時。創立15周年を記念して、京都ホテルグランヴィアにて記念パーティーを開催。</p></li>
+      <li><time class="history-year" datetime="2010">2010年</time><p>人力プロペラ機ディスタンス部門に挑戦。大会出場経験のないメンバー中心であったものの、第33回大会に見事出場。記録は24.54ｍ。</p></li>
+      <li><time class="history-year" datetime="2012">2012年</time><p>人力プロペラ機タイムトライアル部門の出場を試みたが、惜しくも落選。</p></li>
+      <li><time class="history-year" datetime="2013">2013年</time><p>再び人力プロペラ機ディスタンス部門に挑戦し鳥人間コンテストに出場。機体名はR02-D「緋矢ScareletArrow」であった。当時のチーム記録を更新する188mの飛行を成し遂げた。</p></li>
+      <li><time class="history-year" datetime="2014">2014年</time><p>初の全桁自作。鳥人間コンテストでは番組機体の製作を行った。この年の鳥人間コンテストディスタンス部門は悪天候により競技不成立であった。創立20周年を記念し記念パーティを開催した。</p></li>
+      <li><time class="history-year" datetime="2015">2015年</time><p>全翼にペイントを初めて行ったR-04D「HERMES」にて鳥人間コンテストに出場。チーム記録を更新し250.93ｍの飛行を成し遂げた。チームは2度目のサポーター賞を受賞。</p></li>
+      <li><time class="history-year" datetime="2016">2016年</time><p>R‐05D「茜鯰」を製作を行い、鳥人間コンテスト2016に出場し、チーム記録更新を目指したが惜しくも14.45mに終わった。</p></li>
+      <li><time class="history-year" datetime="2017">2017年</time><p>鳥人間コンテストで1kmの飛行を目標にR-06D「Argos」を製作。しかし大会には落選。製作した機体を後輩に引き継ぎ、秋に2回生主体で練習TFを行った。</p></li>
+      <li><time class="history-year" datetime="2018">2018年</time><p>鳥人間コンテスト2018にR-07D「Cigogne」が出場するも台風12号の影響で競技不成立となり、飛ぶことはできなかった。</p></li>
+      <li><time class="history-year" datetime="2019">2019年</time><p>昨年の悔しさをバネにR-08D「Eureka」を製作し、鳥人間コンテスト2019でチーム新記録を254.53mに更新。</p></li>
+      <li><time class="history-year" datetime="2020">2020年</time><p>新型コロナウイルス(COVID-19)の影響により鳥人間コンテスト2020は中止に。R-09D「Vega」は飛ぶことはできなかった。</p></li>
+      <li><time class="history-year" datetime="2021">2021年</time><p>前年度からの設計思想を受け継ぎ高速機で鳥人間コンテスト2021に応募。奇しくも落選R-10D「Catharsis」は琵琶湖の空を飛ぶことはできなかった。</p></li>
+      <li><time class="history-year" datetime="2022">2022年</time><p>コロナ禍の引き継ぎが上手くいっていない中、Catharsisの設計思想を引き継いだR-11D「逢飛」を製作。しかし、大会に落選してしまった。</p></li>
+      <li><time class="history-year" datetime="2023">2023年</time><p>機体の形を前ペラから中ペラに1年で変更し、鳥人間コンテストに出場。大幅な設計変更を施したR-12D「SASH」はチーム新記録1683.24mに更新し、初の飛行距離1km超えを達成した。</p></li>
+      <li><time class="history-year" datetime="2024">2024年</time><p>前年度の勢いを引き継いで、連続で鳥人間コンテストに出場。R-13D「Ignis」は562.47mを記録し、チーム記録において2番目に良い結果となった。</p></li>
+      <li><time class="history-year" datetime="2025">2025年</time><p>さらなるチーム記録更新を目指してR-14D「Spera」を制作。しかし、鳥人間コンテスト2025に落選してしまい、3年連続出場はできなかった。</p></li>
+      <li><time class="history-year" datetime="2026">2026年</time><p>新たな挑戦としてR-15D「ORTUS」を製作。駆動経路を最短化し、飛行場でのテストフライトでは想定していた速度と高度を安定させることに成功。</p></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
+      <div class="footer-brand">
+        <img src="../../picture/main-logo.png" alt="飛行機研究会 RAPT">
+        <p>立命館大学飛行機研究会RAPTは、鳥人間コンテストを目指して機体の設計・製作や地域交流に取り組んでいます。</p>
+      </div>
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <h2>サイト内リンク</h2>
+        <ul>
+          <li><a href="../../index.html#activity-gallery">活動ギャラリー</a></li>
+          <li><a href="../../index.html#teams">班紹介</a></li>
+          <li><a href="../../index.html#activity">RAPTの活動</a></li>
+        </ul>
+      </nav>
+      <div class="footer-social">
+        <h2>お問い合わせ・最新情報</h2>
+        <p>活動の様子や最新情報は、公式Xをご覧ください。</p>
+        <a href="https://twitter.com/RAPTritsumei" target="_blank" rel="noopener noreferrer">RAPT公式X</a>
+      </div>
+    </div>
+    <section class="footer-privacy" id="privacy-policy" aria-labelledby="privacy-policy-title">
+      <h2 id="privacy-policy-title">プライバシーポリシー</h2>
+      <p>飛行機研究会RAPT（以下「当サークル」）は、本サイトに掲載された情報の利用に関して、個人情報を適切に取り扱います。本サイトでは氏名・住所等を入力するフォームはありません。公式Xへのリンクや埋め込みコンテンツを利用する場合、それぞれの外部サービスが別途定めるプライバシーポリシーやCookieポリシーが適用されることがあります。お問い合わせは公式Xのダイレクトメッセージ等を利用してください。</p>
+    </section>
+    <div class="footer-bottom">
+      <p>&copy; RAPT / <a href="#privacy-policy">プライバシーポリシー</a></p>
+    </div>
+  </footer>
+</body>
+</html>
