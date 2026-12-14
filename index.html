@@ -69,9 +69,24 @@
             <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
           </div>
           <ul class="dropdown">
-            <li><a href="pages/birdman.html">鳥人間コンテスト</a></li>
-            <li><a href="pages/design.html">各班紹介</a></li>
-            <li><a href="pages/schedule.html">年間スケジュール</a></li>
+            <li>
+              <a href="pages/birdman.html">
+                <span>鳥人間コンテスト</span>
+                <img class="dropdown-thumb" src="picture/main_fea.jpg" alt="鳥人間コンテストの活動">
+              </a>
+            </li>
+            <li>
+              <a href="pages/design.html">
+                <span>各班紹介</span>
+                <img class="dropdown-thumb" src="picture/sekkei.png" alt="各班紹介">
+              </a>
+            </li>
+            <li>
+              <a href="pages/schedule.html">
+                <span>年間スケジュール</span>
+                <img class="dropdown-thumb" src="picture/年間スケジュール.png" alt="年間スケジュール">
+              </a>
+            </li>
           </ul>
         </li> 
 
@@ -81,12 +96,49 @@
             <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
           </div>
           <ul class="dropdown">
-            <li><a href="pages/models/2026.html">2026年度機体</a></li>
-            <li><a href="pages/models/archive.html">過去の機体一覧</a></li>
+            <li>
+              <a href="pages/models/2026.html">
+                <span>2026年度機体</span>
+                <img class="dropdown-thumb" src="picture/main_fea.jpg" alt="2026年度機体">
+              </a>
+            </li>
+            <li>
+              <a href="pages/models/archive.html">
+                <span>過去の機体一覧</span>
+                <img class="dropdown-thumb" src="picture/翼_0.jpg" alt="過去の機体一覧">
+              </a>
+            </li>
           </ul>
         </li>
 
-        <li><a href="#contact" class="nav-link btn-contact">お問い合わせ</a></li>
+        <li class="has-dropdown">
+          <div class="menu-item-wrapper">
+            <a  class="nav-link">その他情報</a>
+            <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+          </div>
+          <ul class="dropdown">
+            <li>
+              <a href="pages/birdman.html">
+                <span>ブログ</span>
+                <img class="dropdown-thumb" src="picture/地域交流.jpg" alt="RAPTのブログ">
+              </a>
+            </li>
+            <li>
+              <a href="pages/design.html">
+                <span>お知らせ</span>
+                <img class="dropdown-thumb" src="picture/ぎゅっと滋賀.jpg" alt="RAPTのお知らせ">
+              </a>
+            </li>
+            <li>
+              <a href="pages/schedule.html">
+                <span>歴代RAPTの推移</span>
+                <img class="dropdown-thumb" src="picture/ketamaki.jpg" alt="歴代RAPTの活動">
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li><a href="pages/infomation/contact.html" class="nav-link btn-contact">お問い合わせ</a></li>
       </ul>
     </nav>
   </header>
@@ -101,9 +153,11 @@
       <div class="hero-overlay"></div>
     </div>
     
-    <div class="catchphrase-container">
-      <span class="sub-title">BIRDMAN TEAM RAPT</span>
-      <h1 class="special-text">飛べ 琵琶湖の空へ<br><span class="highlight-red">地元の強み</span>を翼にかえて</h1>
+    <div class="catchphrase-container hero-catchphrase">
+      <h1 class="special-text">地元の強み</h1>
+    </div>
+    <div class="catchphrase-container hero-catchphrase hero-dream">
+      <h1 class="special-text">夢に向けて</h1>
     </div>
   </section>
   <hr class="divider">
@@ -350,8 +404,18 @@
       </div>
     </div>
 
+    <section class="footer-privacy" id="privacy-policy" aria-labelledby="privacy-policy-title">
+      <h2 id="privacy-policy-title">プライバシーポリシー</h2>
+      <p>
+        飛行機研究会RAPT（以下「当サークル」）は、本サイトに掲載された情報の利用に関して、個人情報を適切に取り扱います。
+        本サイトでは氏名・住所等を入力するフォームはありません。
+        公式Xへのリンクや埋め込みコンテンツを利用する場合、それぞれの外部サービスが別途定めるプライバシーポリシーやCookieポリシーが適用されることがあります。
+        お問い合わせは公式Xのダイレクトメッセージ等を利用してください。
+      </p>
+    </section>
+
     <div class="footer-bottom">
-      <p>&copy; RAPT</p>
+      <p>&copy; RAPT / <a href="#privacy-policy">プライバシーポリシー</a></p>
     </div>
   </footer>
 

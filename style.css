@@ -134,36 +134,73 @@ body.no-scroll {
 /* ドロップダウン (PC) */
 .header-nav > ul > li { position: relative; }
 
-.dropdown {
+.header-nav ul.dropdown {
   position: absolute;
   top: 100%;
   left: 50%;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 8px;
   transform: translateX(-50%) translateY(10px);
   background-color: var(--white);
-  min-width: 200px;
+  width: max-content;
+  max-width: calc(100vw - 40px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
-  padding: 10px 0;
+  padding: 10px;
   list-style: none;
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s ease;
   border-top: 3px solid var(--primary-blue);
+  box-sizing: border-box;
+}
+
+.dropdown li {
+  display: flex;
+  flex: 0 0 230px;
+  width: 230px;
+  box-sizing: border-box;
 }
 
 .dropdown li a {
-  display: block;
-  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 15px;
   color: var(--text-main);
   text-decoration: none;
   font-size: 0.88rem;
   transition: all 0.2s ease;
+  border: 1px solid #dbeaf2;
+  border-radius: 8px;
+  background-color: var(--white);
 }
 
 .dropdown li a:hover {
   background-color: var(--bg-light);
   color: var(--primary-blue);
-  padding-left: 25px;
+  padding-left: 20px;
+}
+
+.dropdown-thumb {
+  display: block;
+  width: 200px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--bg-light);
+  box-shadow: 0 4px 12px rgba(0, 168, 232, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.dropdown li a:hover .dropdown-thumb {
+  transform: scale(1.02);
 }
 
 .header-nav li.has-dropdown:hover .dropdown {
@@ -172,11 +209,24 @@ body.no-scroll {
   transform: translateX(-50%) translateY(0);
 }
 
+.header-nav > ul > li:nth-child(4) .dropdown {
+  position: fixed;
+  top: 75px;
+  left: auto;
+  right: 20px;
+  transform: translateY(10px);
+}
+
+.header-nav > ul > li:nth-child(4):hover .dropdown {
+  transform: translateY(0);
+}
+
 /* --- メインビジュアル --- */
 .hero-section {
   position: relative;
   width: 100%;
   margin-top: 75px;
+  overflow: hidden;
 }
 
 .hero-image-container {
@@ -221,6 +271,102 @@ body.no-scroll {
   position: relative;
   z-index: 2;
   padding: 0 20px;
+}
+
+.hero-catchphrase {
+  position: absolute;
+  top: 58%;
+  left: 0;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  overflow: visible;
+  transform: translateX(-110vw);
+  animation: hero-text-travel 14s cubic-bezier(0.16, 0.7, 0.28, 1) infinite;
+  animation-fill-mode: both;
+  will-change: transform;
+}
+
+.hero-dream {
+  top: 15%;
+  animation-name: hero-dream-travel;
+  animation-delay: 7s;
+}
+
+.hero-catchphrase .special-text {
+  width: max-content;
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'MS PMincho', 'Times New Roman', serif;
+  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 10px 30px rgba(0, 0, 0, 0.32);
+}
+
+.hero-catchphrase .special-text::after {
+  content: '';
+  display: block;
+  width: 72%;
+  height: 3px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+@keyframes hero-text-travel {
+  0% {
+    opacity: 0;
+    transform: translateX(-110vw);
+  }
+  5% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+    transform: translateX(calc(100vw - 105%));
+  }
+  95% {
+    opacity: 0;
+    transform: translateX(110vw);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110vw);
+  }
+}
+
+@keyframes hero-dream-travel {
+  0% {
+    opacity: 0;
+    transform: translateX(110vw);
+  }
+  5% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+    transform: translateX(calc(-100vw + 105%));
+  }
+  95% {
+    opacity: 0;
+    transform: translateX(-110vw);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-110vw);
+  }
 }
 
 .sub-title {
@@ -546,12 +692,15 @@ model-viewer {
     transform: rotate(-135deg);
   }
 
-  .dropdown {
+  .header-nav ul.dropdown {
     position: static;
     transform: none;
     opacity: 1; visibility: visible;
+    display: block;
+    flex-wrap: nowrap;
     box-shadow: none;
     width: 100%;
+    max-width: none;
     box-sizing: border-box;
     max-height: 0;
     overflow: hidden;
@@ -561,7 +710,24 @@ model-viewer {
     border-radius: 8px;
   }
 
+  .dropdown li {
+    display: block;
+    flex: none;
+    width: 100%;
+  }
+
+  .dropdown-thumb {
+    display: none;
+  }
+
   .header-nav li.has-dropdown:hover .dropdown { transform: none; }
+  .header-nav > ul > li:nth-child(4) .dropdown {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+  }
 
   .dropdown.open { max-height: 200px; }
 
@@ -570,6 +736,19 @@ model-viewer {
     width: 100%;
     margin-left: 0;
     text-align: center;
+  }
+
+  .hero-catchphrase {
+    top: 62%;
+  }
+
+  .hero-dream {
+    top: 16%;
+  }
+
+  .hero-catchphrase .special-text {
+    font-size: 2.15rem;
+    letter-spacing: 0.08em;
   }
 
   .special-text { font-size: 1.5rem; }
@@ -1020,6 +1199,30 @@ model-viewer {
   font-weight: 700;
 }
 
+.footer-privacy {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 32px 24px;
+  scroll-margin-top: 90px;
+}
+
+.footer-privacy h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.footer-privacy p {
+  max-width: 900px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+
 .footer-bottom {
   position: relative;
   z-index: 1;
@@ -1034,6 +1237,15 @@ model-viewer {
   font-size: 0.85rem;
 }
 
+.footer-bottom a {
+  color: #ffffff;
+  text-underline-offset: 4px;
+}
+
+.footer-bottom a:hover {
+  color: #b8e3f5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-image-container .picture {
     animation: none;
@@ -1041,6 +1253,16 @@ model-viewer {
 
   .hero-image-container .picture:first-of-type {
     opacity: 1;
+  }
+
+  .hero-catchphrase {
+    left: 8%;
+    transform: none;
+    animation: none;
+  }
+
+  .hero-dream {
+    top: 16%;
   }
 }
 
