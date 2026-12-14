@@ -12,7 +12,7 @@
 
 
   <!-- CSS / JS -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3d-callouts">
   <script src="script.js?v=mobile-menu" defer></script>
 </head>
 
@@ -294,9 +294,47 @@
             alt="Blenderで作った3Dモデル" 
             orientation="-90deg -90deg 0deg"
             camera-orbit="0deg 75deg 40%"
-            camera-controls 
-            auto-rotate 
+            min-camera-orbit="auto auto 10%"
+            camera-controls
+            zoom-sensitivity="1.333333"
+            skybox-image="picture/3D_sky.png"
             ar>
+        <div
+          slot="hotspot-wing"
+          class="model-hotspot"
+          data-position="0.006457 0.004204 0.001508"
+          data-normal="0.001317 0.939332 0.343006"
+          data-visibility-attribute="visible"
+          role="img"
+          aria-label="翼">
+          <span class="model-hotspot__dot" aria-hidden="true"></span>
+          <span class="model-hotspot__line" aria-hidden="true"></span>
+          <span class="model-hotspot__label">翼</span>
+        </div>
+        <div
+          slot="hotspot-fairing"
+          class="model-hotspot model-hotspot--left"
+          data-position="-0.000483 0.002163 0.002272"
+          data-normal="-0.931198 0.363000 0.033194"
+          data-visibility-attribute="visible"
+          role="img"
+          aria-label="フェアリング">
+          <span class="model-hotspot__dot" aria-hidden="true"></span>
+          <span class="model-hotspot__line" aria-hidden="true"></span>
+          <span class="model-hotspot__label">フェアリング</span>
+        </div>
+        <div
+          slot="hotspot-propeller"
+          class="model-hotspot model-hotspot--top"
+          data-position="-0.000005 0.006044 -0.002977"
+          data-normal="0.492270 0 0.870443"
+          data-visibility-attribute="visible"
+          role="img"
+          aria-label="プロペラ">
+          <span class="model-hotspot__dot" aria-hidden="true"></span>
+          <span class="model-hotspot__line" aria-hidden="true"></span>
+          <span class="model-hotspot__label">プロペラ</span>
+        </div>
         </model-viewer>
   </div>
   </section>
