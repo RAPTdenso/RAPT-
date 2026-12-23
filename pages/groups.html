@@ -52,22 +52,87 @@
   <!-- メインビジュアル -->
   <section class="hero-section">
     <div class="hero-image-container">
-      <img class="picture" src="../picture/hurame.jpg" alt="ホームページメイン画像">
-      <div class="hero-overlay"></div>
+      <img class="picture" src="../picture/プレゼン様子.webp" alt="ホームページメイン画像">
     </div>
     
     <div class="catchphrase-container">
       <span class="sub-title">BIRDMAN TEAM RAPT</span>
-      <h1 class="special-text">鳥人間って何？<br>RAPTのあんなことやこんなこと</h1>
+      <h1 class="special-text">RAPTの班紹介<br>実際どんな作業をしているのか</h1>
     </div>
   </section>
 
-  <section class="section-container">
-    <div class="section-title">
-      <h2>年間スケジュール</h2>
-      <p>一年間の大まかな作業</p>
-    </div>
+  <main class="section-container team-page">
+    <section aria-labelledby="team-profiles-title">
+      <div class="section-title">
+        <h2 id="team-profiles-title">各班紹介</h2>
+        <p>それぞれの班の活動内容を紹介します。</p>
+      </div>
+
+      <div class="team-profile-grid">
+        <article class="team-profile" id="team-design">
+          <h3>設計</h3>
+          <img src="../picture/sekkei.png" alt="設計班の活動" loading="lazy">
+          <p>機体の大きさや形だけでなく、どれくらいの速さで飛ぶのか、構造に不備はないのかなどを考えて、その代の機体を決定するとても重要な班。責任は重大だけど、こんな機体を飛ばしたいと思えばそれが実現できる。夢を持っている人ほどおすすめできる、とても面白い班！</p>
+        </article>
+
+        <article class="team-profile" id="team-frame">
+          <h3>フレーム</h3>
+          <img src="../picture/フレーム_0.jpg" alt="フレーム班の活動" loading="lazy">
+          <p>機体において、人間でいうところの背骨のようなものを作る班。作り方はこれだ！</p>
+          <ol>
+            <li>炭素繊維でできているカーボンのシートのようなものを、マンドレルと呼ばれるアルミの筒に巻き付けていく。</li>
+            <li>カーボンの繊維方向を変えながら何重にも巻き付けていく。これで大体の形は完成！</li>
+            <li>シュリンクと呼ばれるテープを巻きつける。</li>
+            <li>電熱線で高温にして長時間焼いたら完成！</li>
+          </ol>
+          <p>こんな感じで、フレームは完成！翼のフレームだけでも長さが30mを超えるから、できた時の感動がすごい！！！</p>
+        </article>
+
+        <article class="team-profile" id="team-drive">
+          <h3>駆動</h3>
+          <img src="../picture/くどう.png" alt="駆動班の活動" loading="lazy">
+          <p>人力飛行機において一番重要なパーツである駆動機構を設計、製作する班。RAPTでは旋盤を使用した金属加工もできるので、どんな構造にしても自分が作れる範囲だったら自由に設計できる！！金属加工の面白さを体験できる唯一の班なので、細かなモノづくりが好きな人におすすめ！</p>
+        </article>
+
+        <article class="team-profile" id="team-fairing">
+          <h3>フェアリング</h3>
+          <img src="../picture/フェアリング_0.jpg" alt="フェアリング班の活動" loading="lazy">
+          <p>人力飛行機の顔とも言っていい、パイロットの周りのフェアリングを作成する班。大きな発泡スチロールから曲線を描くように切り取っていき、空を飛ぶにふさわしい形に仕上げる！作業自体に特別な技能は必要なく、力仕事もないので楽しく作業のできる班！</p>
+        </article>
+
+        <article class="team-profile" id="team-propeller">
+          <h3>プロペラ</h3>
+          <img src="../picture/ペラ_0.jpg" alt="プロペラ班の活動" loading="lazy">
+          <p>人力飛行機といえばこれ！プロペラの設計と作成を行う班。2枚のプロペラを合わせると人よりも大きくなるが、その重さは1kgを超えない！なるべく頑丈にしつつ軽量化させることで、より飛ぶことのできるプロペラができあがる。見た目も自由にできるから君だけのプロペラを作れるぞ！！！</p>
+        </article>
+
+        <article class="team-profile" id="team-wing">
+          <h3>翼</h3>
+          <img src="../picture/翼_0.jpg" alt="翼班の活動" loading="lazy">
+          <p>「つばさ」ではないです、「よく」です。翼班ではフレーム班が作ってくれた翼用のフレームに、水色のスタイロと呼ばれる発泡スチロールのような素材でできた板を何枚も取り付けていく。取り付けが終わったら周りをフィルムで保護して翼の完成！！ただの棒だったものが、よく見る形になるまでのワクワク感がたまらない！！！！</p>
+        </article>
+
+        <article class="team-profile" id="team-control">
+          <h3>操舵班</h3>
+          <img src="../picture/操舵_0.jpg" alt="操舵班の活動" loading="lazy">
+          <p>パイロットが機体を操縦するための機構を作成する班。機体の後ろについている尾翼とつながっていて、操縦桿を動かすと尾翼も連動して動く！！設計段階ではうまくいかないことが多いけど、実際に動いた時、すべて思い通りにできた時はテンション爆上げ！！</p>
+        </article>
+
+        <article class="team-profile" id="team-electronics">
+          <h3>電装</h3>
+          <img src="../picture/電装_0.jpg" alt="電装班の活動" loading="lazy">
+          <p>パイロットが機体に乗ったときに機体の情報を確認するためのセンサーや画面のプログラムなどを行う班。センサーやマイコンといったハードウェアと、プログラムのソフトウェアの両方を勉強しながら身に着けることができる！実はこのサイトを作成したのも電装班だったり...。やりたいことは何でもできる面白い班。</p>
+        </article>
+
+        <article class="team-profile" id="team-pilot">
+          <h3>パイロット</h3>
+          <img src="../picture/パイロット.jpg" alt="パイロット班の活動" loading="lazy">
+          <p>人力飛行機におけるエンジンを担う班。出力の出るパイロットは機体が悪くても5km以上は飛ばせるらしい...。それほど鳥人間において主役になれる最高の班！！！最近は出力の練習だけでなく、シミュレーションを使用した操縦の訓練もしていて技術の向上が止まらない！！！！</p>
+        </article>
+      </div>
     </section>
+  </main>
+
   <footer class="site-footer" id="contact">
     <div class="site-footer-inner">
       <div class="footer-brand">

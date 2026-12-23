@@ -40,14 +40,27 @@
       }
 
       .schedule-scroll-square {
-        display: block;
+        display: grid;
         width: 48px;
         aspect-ratio: 1;
+        place-items: center;
         border: 2px solid var(--primary-blue);
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.92);
         box-shadow: 0 4px 12px rgba(0, 119, 182, 0.16);
+        color: var(--secondary-blue);
         cursor: pointer;
+        font-family: HakkouMincho, "Yu Mincho", serif;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-decoration: none;
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+
+      .schedule-scroll-square:hover,
+      .schedule-scroll-square:focus-visible {
+        background-color: #e8f7fd;
+        transform: scale(1.08);
       }
 
       .schedule-page-content {
@@ -163,7 +176,6 @@
   <section class="hero-section">
     <div class="hero-image-container">
       <img class="picture" src="../picture/hurame.jpg" alt="ホームページメイン画像">
-      <div class="hero-overlay"></div>
     </div>
     
     <div class="catchphrase-container">
@@ -173,10 +185,10 @@
   </section>
 
   <div class="schedule-scroll-squares">
-    <a class="schedule-scroll-square" href="#schedule-spring" aria-label="春へ移動"></a>
-    <a class="schedule-scroll-square" href="#schedule-summer" aria-label="夏へ移動"></a>
-    <a class="schedule-scroll-square" href="#schedule-winter" aria-label="冬へ移動"></a>
-    <a class="schedule-scroll-square" href="#schedule-retirement" aria-label="3回生の引退へ移動"></a>
+    <a class="schedule-scroll-square" href="#schedule-spring" aria-label="春へ移動">春</a>
+    <a class="schedule-scroll-square" href="#schedule-summer" aria-label="夏へ移動">夏</a>
+    <a class="schedule-scroll-square" href="#schedule-autumn" aria-label="秋へ移動">秋</a>
+    <a class="schedule-scroll-square" href="#schedule-winter" aria-label="冬へ移動">冬</a>
   </div>
 
   <section class="section-container schedule-page-content">
@@ -189,69 +201,87 @@
     <div class="section-title">
       <h3 id="schedule-spring">4・5・6月｜新入生歓迎会</h3>
     </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/機体展示.jpg" alt="新入生歓迎会での機体展示" loading="lazy">
+    </div>
     <p>2回生たちが新入生に、RAPTが何をしているのか何でも答えます。<br>
       活動頻度や活動場所など、気になることは何でも聞いてください！<br>
       <br>
       新入生は班ごとに分かれて模型飛行機を作り、最後にみんなで飛ばします。<br>
       どんな投げ方が一番飛ぶのか考えたり、どの模型飛行機が一番飛ぶのか議論したり、作りながらおしゃべりしたりと、楽しめるイベントです。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3>6月｜TF（テストフライト）の開始</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/学外TF.jpg" alt="TF（テストフライト）の開始" loading="lazy">
     </div>
     <p>飛行場をお借りして、実際にコンテストに出場する機体を低空飛行で飛ばします。<br>
       自分たちで作った30m以上の飛行機が実際に空を飛ぶ感動は格別です！</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3 id="schedule-summer">7月｜鳥人間コンテスト開幕！</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/福井TF01.jpg" alt="鳥人間コンテスト開幕" loading="lazy">
     </div>
     <p>3回生たちが1年以上かけて設計・製作した機体を、琵琶湖で飛ばします。<br>
       大会の様子は例年9月の初週にテレビ放送されます。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3>8月｜新チーム始動</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/引退式002.jpg" alt="新チーム始動" loading="lazy">
     </div>
     <p>3回生が引退し、2回生を中心とした新チームが始まります。<br>
       1回生もこの時期から、本格的に機体制作に参加する機会が増えていきます！</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
-      <h3>9月｜夏の交流会</h3>
+      <h3 id="schedule-autumn">9月｜秋の交流会</h3>
     </div>
-    <p>夏の交流会や他チームの見学などを通して、次の機体のコンセプトを決めます。</p>
+    <div class="schedule-photo-frame">
+      <img src="../picture/秋交流会.png" alt="秋の交流会" loading="lazy">
+    </div>
+    <p>秋の交流会や他チームの見学などを通して、次の機体のコンセプトを決めます。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3>10・11・12月｜本格的な製作開始！</h3>
     </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/レーザーカット.webp" alt="本格的な製作開始" loading="lazy">
+    </div>
     <p>桁巻きなど、機体の本格的な製作が始まります。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3 id="schedule-winter">1・2月｜鳥人間コンテスト書類審査</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/書類写真.jpg" alt="鳥人間コンテスト書類審査" loading="lazy">
     </div>
     <p>鳥人間コンテストに出場するためには、書類審査を通過しなければなりません。<br>
       機体は安全か、他チームと比べてどこが優れているのか、チームの目標は何かなど、さまざまな観点から審査されます。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3>3月｜春の交流会</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/春交流会.jpg" alt="春の交流会" loading="lazy">
     </div>
     <p>春の交流会が始まります。次の世代となる1回生の参加が多い時期です。<br>
       1回生にとっては、自分たちの代で何をするのか話し合えるチャンス！<br>
       他チームとの交流ではたくさんの情報を得られるので、おすすめです。</p>
 
-    <div class="schedule-photo-frame"><span>写真を配置</span></div>
     <div class="section-title">
       <h3 id="schedule-retirement">3回生の夏で引退</h3>
+    </div>
+    <div class="schedule-photo-frame">
+      <img src="../picture/引退式.jpg" alt="3回生の引退" loading="lazy">
     </div>
     <p>RAPTでは、3回生の夏に引退します。<br>
       2年半という短い期間に、チームで大きな成果を上げる感動はどこにも負けません！<br>
       <br>
       2年半お疲れさまでした！！！！</p>
-      <div class="schedule-photo-frame"><span>写真を配置</span></div>
 
   </section>
 
