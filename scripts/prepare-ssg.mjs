@@ -14,6 +14,7 @@ const ignoredEntries = new Set([
   "dist",
   "node_modules",
   "scripts",
+  "src",
 ]);
 const ignoredRootFiles = new Set([
   ".gitignore",
@@ -52,6 +53,15 @@ async function copySiteFiles(directory, relativeDirectory = "") {
       continue;
     }
 
+    const normalizedPath = relativePath.split(path.sep).join("/");
+    if (
+      normalizedPath === "pages/infomation/blog.html" ||
+      (normalizedPath.startsWith("pages/blog_pages/") &&
+        entry.name.toLowerCase().endsWith(".html"))
+    ) {
+      continue;
+    }
+
     const destinationDirectory = entry.name.toLowerCase().endsWith(".html")
       ? generatedPages
       : publicDirectory;
@@ -62,5 +72,28 @@ async function copySiteFiles(directory, relativeDirectory = "") {
   }
 }
 
+async function copyAstroSource(directory, relativeDirectory = "") {
+  const entries = await readdir(directory, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const sourcePath = path.join(directory, entry.name);
+    const relativePath = path.join(relativeDirectory, entry.name);
+
+    if (entry.isDirectory()) {
+      await copyAstroSource(sourcePath, relativePath);
+      continue;
+    }
+
+    if (!entry.isFile()) {
+      continue;
+    }
+
+    const destinationPath = path.join(root, ".astro-generated", relativePath);
+    await mkdir(path.dirname(destinationPath), { recursive: true });
+    await copyFile(sourcePath, destinationPath);
+  }
+}
+
 await copySiteFiles(root);
+await copyAstroSource(path.join(root, "src"));
 await writeFile(path.join(publicDirectory, ".nojekyll"), "");

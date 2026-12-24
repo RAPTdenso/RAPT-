@@ -1,0 +1,93 @@
+---
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<header class="header" id="header">
+  <div class="header-logo-wrapper">
+    <img class="header-logo" src={`${base}picture/main-logo.png`} alt="RAPT メインロゴ">
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="header-nav" id="headerNav">
+    <ul>
+      <li><a href={`${base}index.html`} class="nav-link">ホーム</a></li>
+      <li class="has-dropdown">
+        <div class="menu-item-wrapper">
+          <a class="nav-link">活動内容</a>
+          <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+        </div>
+        <ul class="dropdown">
+          <li>
+            <a href={`${base}pages/birdman.html`}>
+              <span>鳥人間コンテスト</span>
+              <img class="dropdown-thumb" src={`${base}picture/main_fea.jpg`} alt="鳥人間コンテストの活動">
+            </a>
+          </li>
+          <li>
+            <a href={`${base}pages/groups.html`}>
+              <span>各班紹介</span>
+              <img class="dropdown-thumb" src={`${base}picture/sekkei.png`} alt="各班紹介">
+            </a>
+          </li>
+          <li>
+            <a href={`${base}pages/schedule.html`}>
+              <span>年間スケジュール</span>
+              <img class="dropdown-thumb" src={`${base}picture/年間スケジュール.png`} alt="年間スケジュール">
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <div class="menu-item-wrapper">
+          <a class="nav-link">機体ギャラリー</a>
+          <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+        </div>
+        <ul class="dropdown">
+          <li>
+            <a href={`${base}pages/models/2026.html`}>
+              <span>2026年度機体</span>
+              <img class="dropdown-thumb" src={`${base}picture/main_fea.jpg`} alt="2026年度機体">
+            </a>
+          </li>
+          <li>
+            <a href={`${base}pages/models/archive.html`}>
+              <span>過去の機体一覧</span>
+              <img class="dropdown-thumb" src={`${base}picture/翼_0.jpg`} alt="過去の機体一覧">
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="has-dropdown">
+        <div class="menu-item-wrapper">
+          <a class="nav-link">その他情報</a>
+          <button class="dropdown-toggle" aria-label="サブメニューを開く"></button>
+        </div>
+        <ul class="dropdown">
+          <li><a href={`${base}pages/infomation/blog.html`}><span>ブログ</span></a></li>
+          <li>
+            <a href={`${base}pages/infomation/news.html`}>
+              <span>お知らせ</span>
+              <img class="dropdown-thumb" src={`${base}picture/ぎゅっと滋賀.jpg`} alt="RAPTのお知らせ">
+            </a>
+          </li>
+          <li>
+            <a href={`${base}pages/infomation/history.html`}>
+              <span>歴代RAPTの推移</span>
+              <img class="dropdown-thumb" src={`${base}picture/ketamaki.jpg`} alt="歴代RAPTの活動">
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li><a href={`${base}pages/infomation/contact.html`} class="nav-link btn-contact">お問い合わせ</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script is:inline src={`${base}script.js?v=mobile-menu`} defer></script>

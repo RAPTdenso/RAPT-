@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={post.data.description} />
+    <title>{post.data.title} | 飛行機研究会RAPT</title>
+    <link rel="stylesheet" href={`${base}style.css`} />
+  </head>
+  <body>
+    <SiteHeader />
+
+    <main class="section-container blog-article-page">
+      <p class="blog-back-link">
+        <a href={`${base}pages/infomation/blog.html`}>← ブログ一覧へ戻る</a>
+      </p>
+      <article class="blog-article">
+        <header class="blog-article-header">
+          <p class="blog-article-team">{post.data.team}</p>
+          <h1>{post.data.title}</h1>
+          <time datetime={post.data.date.toISOString()}>
+            {post.data.date.toLocaleDateString("ja-JP", {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+              timeZone: "Asia/Tokyo",
+            })}
+          </time>
+        </header>
+        {post.data.image && (
+          <img
+            class="blog-article-image"
+            src={`${base}${post.data.image}`}
+            alt=""
+          />
+        )}
+        <div class="blog-article-body">
+          <Content />
+        </div>
+      </article>
+      <p class="blog-back-link">
+        <a href={`${base}pages/infomation/blog.html`}>ブログ一覧へ戻る</a>
+      </p>
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  .blog-article-page {
+    max-width: 920px;
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+
+  .blog-back-link {
+    margin: 0 0 24px;
+  }
+
+  .blog-article {
+    padding: clamp(22px, 5vw, 48px);
+    border: 1px solid rgba(0, 119, 182, 0.12);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: 0 8px 28px rgba(0, 58, 92, 0.08);
+  }
+
+  .blog-article-header {
+    margin-bottom: 28px;
+  }
+
+  .blog-article-team {
+    margin: 0 0 8px;
+    color: var(--secondary-blue);
+    font-weight: 700;
+  }
+
+  .blog-article-header h1 {
+    margin: 0 0 12px;
+    color: var(--text-main);
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.4;
+  }
+
+  .blog-article-header time {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+  }
+
+  .blog-article-image {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    margin-bottom: 32px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .blog-article-body {
+    color: var(--text-main);
+    line-height: 1.9;
+  }
+
+  .blog-article-body :global(h2),
+  .blog-article-body :global(h3) {
+    margin-top: 2em;
+    color: var(--secondary-blue);
+  }
+
+  .blog-article-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .blog-article-page {
+      padding-top: 100px;
+      padding-bottom: 56px;
+    }
+  }
+</style>
