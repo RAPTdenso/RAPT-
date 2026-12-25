@@ -51,7 +51,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. スマホメニュー開閉
+  // 4. 3Dモデルの説明ラベル表示切り替え
+  const modelLabelsToggle = document.getElementById('modelLabelsToggle');
+  const aircraftModel = document.getElementById('aircraftModel');
+
+  if (modelLabelsToggle && aircraftModel) {
+    modelLabelsToggle.addEventListener('click', () => {
+      const labelsVisible = modelLabelsToggle.getAttribute('aria-expanded') === 'true';
+      const showLabels = !labelsVisible;
+
+      aircraftModel.classList.toggle('model-labels-hidden', !showLabels);
+      modelLabelsToggle.setAttribute('aria-expanded', String(showLabels));
+      modelLabelsToggle.textContent = showLabels ? '説明を隠す' : '説明を表示';
+    });
+  }
+
+  // 5. スマホメニュー開閉
   const hamburger = document.getElementById('hamburger');
   const headerNav = document.getElementById('headerNav');
 
@@ -62,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. スマホ用アコーディオン
+  // 6. スマホ用アコーディオン
   const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
   const toggleDropdown = (toggle) => {
     const dropdown = toggle.parentElement.nextElementSibling;

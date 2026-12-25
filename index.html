@@ -289,8 +289,19 @@
       <h2>3D MODEL</h2>
       <p>RAPTの機体の全容</p>
     </div>
+    <div class="model-label-controls">
+      <button
+        class="model-label-toggle"
+        id="modelLabelsToggle"
+        type="button"
+        aria-controls="aircraftModel"
+        aria-expanded="true">
+        説明を隠す
+      </button>
+    </div>
     <div class="threeD-model">
   <model-viewer
+            id="aircraftModel"
             src="picture/ImageToStl.com_26代3dデータ.stl.glb"
             alt="Blenderで作った3Dモデル" 
             orientation="-90deg -90deg 0deg"

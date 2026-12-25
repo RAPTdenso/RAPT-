@@ -483,6 +483,43 @@ model-viewer {
   height: 100%;
 }
 
+.model-label-controls {
+  display: flex;
+  justify-content: center;
+  width: 80%;
+  max-width: 1000px;
+  margin: 0 auto 12px;
+}
+
+.model-label-toggle {
+  padding: 9px 18px;
+  border: 1px solid var(--secondary-blue);
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--secondary-blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.model-label-toggle:hover,
+.model-label-toggle:focus-visible {
+  background: var(--secondary-blue);
+  color: var(--white);
+}
+
+.model-label-toggle:focus-visible {
+  outline: 3px solid rgba(0, 168, 232, 0.35);
+  outline-offset: 3px;
+}
+
+model-viewer.model-labels-hidden .model-hotspot__label,
+model-viewer.model-labels-hidden .model-hotspot__dot,
+model-viewer.model-labels-hidden .model-hotspot__line {
+  display: none;
+}
+
 .model-hotspot {
  position: relative;
  display: block;
